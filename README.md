@@ -16,7 +16,7 @@ Run after generating both files, on a runner with Python 3.9+ and Bash:
 ```yaml
 steps:
   - uses: actions/checkout@v4
-  - uses: vova12345678910/paired-eval-ledger@3fc775e675edce43ac5e2eed590c20791beec33b
+  - uses: vova12345678910/paired-eval-ledger@42d2bf58703a2b46d5e5b7f775d938b6ad628e0d
     with:
       baseline: evals/baseline.jsonl
       candidate: evals/candidate.jsonl
