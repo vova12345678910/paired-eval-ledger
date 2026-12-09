@@ -1,0 +1,26 @@
+name: Paired Eval Ledger
+description: Check that two scored JSONL eval runs cover the same cases and pass a mean score regression threshold.
+author: Paired Eval Ledger
+branding:
+  icon: bar-chart-2
+  color: purple
+inputs:
+  baseline:
+    description: Baseline JSONL path inside the checked-out workspace
+    required: true
+  candidate:
+    description: Candidate JSONL path inside the checked-out workspace
+    required: true
+  max-score-drop:
+    description: Largest permitted loss in mean score on a 0 to 1 scale
+    default: '0'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PEL_BASE: ${{ inputs.baseline }}
+        PEL_HEAD: ${{ inputs.candidate }}
+        PEL_DROP: ${{ inputs.max-score-drop }}
+        PEL_ACTION: ${{ github.action_path }}
+      run: python3 "$PEL_ACTION/check.py"
