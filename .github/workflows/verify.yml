@@ -1,0 +1,42 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create synthetic fixtures
+        shell: bash
+        run: |
+          printf '%s\n' '{"id":"a","score":0.9}' > base.jsonl
+          printf '%s\n' '{"id":"a","score":1.0}' > good.jsonl
+          printf '%s\n' '{"id":"a","score":0.5}' > bad.jsonl
+      - name: Clean fixture must pass
+        uses: ./
+        with:
+          baseline: base.jsonl
+          candidate: good.jsonl
+      - name: Broken fixture must fail
+        id: broken
+        uses: ./
+        continue-on-error: true
+        with:
+          baseline: base.jsonl
+          candidate: bad.jsonl
+      - name: Assert the failure and its diagnostic
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.broken.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          status=0
+          PEL_BASE=base.jsonl PEL_HEAD=bad.jsonl PEL_DROP=0 python3 check.py > diagnostic.txt || status=$?
+          test "$status" = 1
+          grep -F 'mean score drop 0.400000' diagnostic.txt
+          grep -F 'star the Action' diagnostic.txt
