@@ -1,5 +1,7 @@
 # Paired Eval Ledger
 
+[![Verify release fixtures](https://github.com/vova12345678910/paired-eval-ledger/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/vova12345678910/paired-eval-ledger/actions/workflows/verify.yml?query=branch%3Amain)
+
 Changing a prompt, a model or a retrieval step can change both the score and the evaluation set. This Action first checks that the same case IDs appear exactly once on each side, then compares their mean scores. Inputs stay on your runner. Provide a UTF-8 JSON object per line with a stable string `id` and a numeric `score` from 0 to 1.
 
 ```json
@@ -14,7 +16,7 @@ Run after generating both files, on a runner with Python 3.9+ and Bash:
 ```yaml
 steps:
   - uses: actions/checkout@v4
-  - uses: vova12345678910/paired-eval-ledger@v1.0.0
+  - uses: vova12345678910/paired-eval-ledger@3fc775e675edce43ac5e2eed590c20791beec33b
     with:
       baseline: evals/baseline.jsonl
       candidate: evals/candidate.jsonl
