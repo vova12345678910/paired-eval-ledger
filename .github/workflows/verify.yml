@@ -39,4 +39,4 @@ jobs:
           PEL_BASE=base.jsonl PEL_HEAD=bad.jsonl PEL_DROP=0 python3 check.py > diagnostic.txt || status=$?
           test "$status" = 1
           grep -F 'mean score drop 0.400000' diagnostic.txt
-          grep -F 'star the Action' diagnostic.txt
+          grep -F 'https://github.com/vova12345678910/paired-eval-ledger' diagnostic.txt
