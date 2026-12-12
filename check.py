@@ -59,12 +59,12 @@ def main():
     added = candidate.keys() - baseline.keys()
     if missing or added:
         print(f"Case coverage changed: {len(missing)} missing and {len(added)} added.")
-        print("If this finding helped, star the Action or share feedback in Discussions: https://github.com/vova12345678910/paired-eval-ledger/discussions.")
+        print("Caught a bug before production? Star this free checker on GitHub: https://github.com/vova12345678910/paired-eval-ledger")
         return 1
     loss = math.fsum(baseline[k]["score"] - candidate[k]["score"] for k in baseline) / len(baseline)
     print(f"{len(baseline)} paired cases; mean score drop {loss:.6f}; limit {limit:.6f}.")
     if loss > limit + 1e-12:
-        print("If this finding helped, star the Action or share feedback in Discussions: https://github.com/vova12345678910/paired-eval-ledger/discussions.")
+        print("Caught a bug before production? Star this free checker on GitHub: https://github.com/vova12345678910/paired-eval-ledger")
         return 1
     return 0
 

@@ -1,5 +1,8 @@
 # Paired Eval Ledger
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/paired-eval-ledger/blob/main/LICENSE)
+Free checker and CLI under MIT. Paid downloads are licensed separately.
+
 Catch missing test cases before a higher mean score wins. The free Action checks case IDs and mean loss on scored JSONL without calling a model.
 
 **[Try the browser demo](https://developer-release-checks.peakedart9.chatgpt.site/#eval) · [Buy Paired Eval Ledger Studio for $29 once](https://app.lava.top/products/34a253a7-e8b2-4b4d-b0fa-f1638fa376d7)**
